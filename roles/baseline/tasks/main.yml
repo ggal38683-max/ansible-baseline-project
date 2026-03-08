@@ -1,0 +1,19 @@
+---
+- name: Update system packages
+  yum:
+    name: "*"
+    state: latest
+
+- name: Install basic packages
+  yum:
+    name:
+      - git
+      - vim
+      - mc
+      - ufw
+    state: present
+
+- name: Add SSH key for ec2-user
+  authorized_key:
+    user: ec2-user
+    key: "{{ lookup('file', 'devops.pub') }}"

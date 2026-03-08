@@ -1,0 +1,7 @@
+---
+- name: Configure baseline settings on EC2
+  hosts: ansible_host
+  become: yes
+  roles:
+    - baseline
+

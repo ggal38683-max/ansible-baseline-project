@@ -1,0 +1,10 @@
+---
+- name: Configure Nginx on EC2
+  hosts: all
+  become: yes
+  vars:
+    page_title: "Welcome to Ansible Nginx"
+    page_header: "Hello, EC2!"
+    page_message: "This page is managed by Ansible"
+  roles:
+    - nginx

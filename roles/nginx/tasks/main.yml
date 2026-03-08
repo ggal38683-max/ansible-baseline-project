@@ -1,0 +1,23 @@
+---
+# Install Nginx
+- name: Ensure Nginx is installed
+  yum:
+    name: nginx
+    state: present
+  when: ansible_os_family == "RedHat"
+
+# Start and enable Nginx
+- name: Ensure Nginx service is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+# Deploy index.html from template
+- name: Deploy custom index.html
+  template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    owner: nginx
+    group: nginx
+    mode: 0644

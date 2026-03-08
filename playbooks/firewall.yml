@@ -1,0 +1,6 @@
+---
+- name: Configure firewall on EC2
+  hosts: ansible_host
+  become: true
+  roles:
+    - firewall

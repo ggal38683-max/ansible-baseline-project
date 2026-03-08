@@ -1,0 +1,34 @@
+---
+# roles/firewall/tasks/main.yml
+
+- name: Ensure firewalld is installed
+  yum:
+    name: firewalld
+    state: present
+
+- name: Ensure firewalld service is enabled and running
+  service:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Open SSH port
+  firewalld:
+    port: 22/tcp
+    permanent: true
+    state: enabled
+    immediate: true
+
+- name: Open HTTP port
+  firewalld:
+    port: 80/tcp
+    permanent: true
+    state: enabled
+    immediate: true
+
+- name: Open HTTPS port
+  firewalld:
+    port: 443/tcp
+    permanent: true
+    state: enabled
+    immediate: true
